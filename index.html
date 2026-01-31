@@ -1,0 +1,339 @@
+  <!DOCTYPE html>
+<html>
+<head>
+    <title>For My Love 💜</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: linear-gradient(135deg, #faf5ff, #e0f2fe);
+            color: #4a1d96;
+            text-align: center;
+            padding: 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { 
+            background: linear-gradient(45deg, #a78bfa, #67e8f9);
+            padding: 30px;
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 30px;
+        }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .flower { 
+            width: 150px; height: 150px; 
+            margin: 30px auto; cursor: pointer;
+            background: conic-gradient(#a78bfa, #67e8f9, #bae6fd, #a78bfa);
+            border-radius: 50%;
+            position: relative;
+            animation: spin 10s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .items { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin: 30px; }
+        .item { 
+            width: 70px; height: 70px; 
+            background: #67e8f9; 
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .item:hover { transform: scale(1.1); }
+        .message-box { 
+            background: white; padding: 30px; 
+            border-radius: 15px; margin: 30px 0;
+            border: 3px solid #a78bfa;
+            min-height: 200px;
+        }
+        .hidden { display: none; }
+        .photo-frame { 
+            width: 200px; height: 200px; 
+            margin: 10px; border-radius: 10px;
+            overflow: hidden; display: inline-block;
+        }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+        footer { margin-top: 30px; padding: 20px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>💜 For My Beautiful Girlfriend 💜</h1>
+            <p>Happy Anniversary! Click around to discover surprises!</p>
+        </header>
+        
+        <div class="flower" onclick="showMessage(0)">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2rem;">💖</div>
+        </div>
+        
+        <p>Click the spinning flower to start!</p>
+        
+        <div class="items">
+            <div class="item" onclick="showMessage(1)">❤️</div>
+            <div class="item" onclick="showMessage(2)">⭐</div>
+            <div class="item" onclick="showMessage(3)">📸</div>
+            <div class="item" onclick="showMessage(4)">🎵</div>
+            <div class="item" onclick="showMessage(5)">📖</div>
+            <div class="item" onclick="showMessage(6)">🎁</div>
+        </div>
+        
+        <div class="message-box" id="messageBox">
+            <h2 id="messageTitle">Welcome to Our Special Place!</h2>
+            <div id="messageContent">
+                <p>I created this just for you. Each icon holds a special message.</p>
+                <p>Start by clicking the big purple flower! 💜</p>
+            </div>
+            <div id="photosContainer" class="hidden"></div>
+            <button onclick="closeMessage()" style="margin-top: 20px; padding: 10px 20px; background: #a78bfa; color: white; border: none; border-radius: 10px; cursor: pointer;">Close</button>
+        </div>
+        
+        <div id="daysCounter" style="font-size: 1.2rem; margin: 20px;">
+            We've been together for: <span id="days">0</span> amazing days!
+        </div>
+        
+        <button onclick="showSecret()" style="padding: 15px 30px; background: linear-gradient(45deg, #c084fc, #67e8f9); color: white; border: none; border-radius: 25px; font-size: 1.1rem; cursor: pointer; margin: 20px;">
+            💖 Secret Button 💖
+        </button>
+        
+        <footer>
+            <p>Made with love for the most amazing person</p>
+            <p>Your boyfriend ❤️</p>
+        </footer>
+    </div>
+
+    <script>
+        // Set your relationship start date (YYYY-MM-DD)
+        const startDate = new Date('2023-01-01');
+        
+        // Messages database
+        const messages = [
+            {
+                title: "💜 Our Beginning 💜",
+                content: [
+                    "The day we met changed my life forever.",
+                    "I still remember everything about that day...",
+                    "You were the best thing that ever happened to me."
+                ],
+                type: "text"
+            },
+            {
+                title: "❤️ What I Love About You ❤️",
+                content: [
+                    "1. Your beautiful smile that lights up any room",
+                    "2. Your kind heart that cares for everyone",
+                    "3. The way you make me laugh every single day",
+                    "4. Your intelligence and passion",
+                    "5. Everything about you, honestly!"
+                ],
+                type: "text"
+            },
+            {
+                title: "📸 Our Memories 📸",
+                content: ["Some of my favorite moments with you:"],
+                type: "photos",
+                photos: [
+                    "https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?w=600",
+                    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w-600",
+                    "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600"
+                ]
+            },
+            {
+                title: "🎵 Our Song 🎵",
+                content: [
+                    "This melody always reminds me of you...",
+                    "Close your eyes and imagine we're dancing together 💃"
+                ],
+                type: "music"
+            },
+            {
+                title: "💕 Sweet Moments 💕",
+                content: [
+                    "Remember when we stayed up all night talking?",
+                    "Our first date - I was so nervous!",
+                    "All the inside jokes only we understand",
+                    "Every ordinary moment made extraordinary by you"
+                ],
+                type: "text"
+            },
+            {
+                title: "✨ Future Dreams ✨",
+                content: [
+                    "I can't wait for all our tomorrows",
+                    "Dreaming of traveling the world with you",
+                    "Building a life full of love and laughter",
+                    "Growing old together, still in love"
+                ],
+                type: "text"
+            },
+            {
+                title: "🎁 Surprise! 🎁",
+                content: [
+                    "You found all the surprises!",
+                    "Thank you for being you.",
+                    "I love you more every single day.",
+                    "Here's to many more anniversaries together! 💖"
+                ],
+                type: "text"
+            }
+        ];
+
+        // Update days counter
+        function updateDays() {
+            const today = new Date();
+            const diff = today - startDate;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('days').textContent = days;
+        }
+
+        // Show message function
+        function showMessage(index) {
+            const msg = messages[index];
+            document.getElementById('messageTitle').textContent = msg.title;
+            
+            const contentDiv = document.getElementById('messageContent');
+            const photosDiv = document.getElementById('photosContainer');
+            
+            // Clear previous content
+            contentDiv.innerHTML = '';
+            photosDiv.innerHTML = '';
+            photosDiv.classList.add('hidden');
+            
+            // Add text content
+            msg.content.forEach((line, i) => {
+                setTimeout(() => {
+                    const p = document.createElement('p');
+                    p.textContent = line;
+                    p.style.margin = '10px 0';
+                    p.style.animation = 'fadeIn 0.5s';
+                    contentDiv.appendChild(p);
+                }, i * 500);
+            });
+            
+            // Add photos if available
+            if (msg.type === 'photos' && msg.photos) {
+                setTimeout(() => {
+                    photosDiv.classList.remove('hidden');
+                    msg.photos.forEach(photo => {
+                        const frame = document.createElement('div');
+                        frame.className = 'photo-frame';
+                        frame.innerHTML = `<img src="${photo}" alt="Our memory">`;
+                        photosDiv.appendChild(frame);
+                    });
+                }, msg.content.length * 500);
+            }
+            
+            // Show message box
+            document.getElementById('messageBox').style.display = 'block';
+            
+            // Add sparkles
+            createSparkles();
+        }
+
+        // Close message
+        function closeMessage() {
+            document.getElementById('messageBox').style.display = 'none';
+        }
+
+        // Secret button
+        function showSecret() {
+            document.getElementById('messageTitle').textContent = "💝 You Found My Secret! 💝";
+            const contentDiv = document.getElementById('messageContent');
+            contentDiv.innerHTML = '';
+            
+            const secrets = [
+                "I think about you all the time",
+                "You make me the happiest person",
+                "I'm so lucky to have you",
+                "I love you more than anything",
+                "You're my everything 💖"
+            ];
+            
+            secrets.forEach((secret, i) => {
+                setTimeout(() => {
+                    const p = document.createElement('p');
+                    p.textContent = secret;
+                    p.style.fontSize = '1.2rem';
+                    p.style.color = '#c084fc';
+                    contentDiv.appendChild(p);
+                }, i * 800);
+            });
+            
+            document.getElementById('messageBox').style.display = 'block';
+            createHearts();
+        }
+
+        // Create sparkle effect
+        function createSparkles() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.textContent = '✨';
+                    sparkle.style.position = 'fixed';
+                    sparkle.style.top = Math.random() * 100 + 'vh';
+                    sparkle.style.left = Math.random() * 100 + 'vw';
+                    sparkle.style.fontSize = '24px';
+                    sparkle.style.zIndex = '1000';
+                    sparkle.style.pointerEvents = 'none';
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 1000);
+                }, i * 100);
+            }
+        }
+
+        // Create floating hearts
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = ['💜', '💙', '💗', '❤️'][Math.floor(Math.random() * 4)];
+                    heart.style.position = 'fixed';
+                    heart.style.top = '100vh';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.animation = `floatUp ${Math.random() * 3 + 2}s linear forwards`;
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 200);
+            }
+            
+            // Add animation style
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes floatUp {
+                    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+                }
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Click anywhere effect
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('item') || e.target.classList.contains('flower')) return;
+            
+            const heart = document.createElement('div');
+            heart.textContent = '💖';
+            heart.style.position = 'fixed';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            heart.style.fontSize = '20px';
+            heart.style.zIndex = '1000';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = 'fadeOut 1s forwards';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 1000);
+        });
+
+        // Initialize
+        updateDays();
+        setInterval(updateDays, 60000); // Update every minute
+    </script>
+</body>
+</html>
